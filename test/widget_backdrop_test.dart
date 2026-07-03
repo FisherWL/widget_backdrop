@@ -252,7 +252,8 @@ void main() {
     expect(tester.getSize(find.text('Grip')).height, kHeaderHeight);
   });
 
-  testWidgets('ambient bottom inset does not leak into the header when useSafeArea is off', (WidgetTester tester) async {
+  testWidgets('ambient bottom inset does not leak into the header when useSafeArea is off',
+      (WidgetTester tester) async {
     const double inset = 34.0;
     // No frontHeader, so the default drag handle (the only Container in the
     // tree) is used; its SafeArea must see a bottom padding of zero and keep

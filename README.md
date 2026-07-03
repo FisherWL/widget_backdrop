@@ -2,6 +2,8 @@
 
 A [Material Design backdrop](https://m2.material.io/components/backdrop): a back layer for context and actions, and a front layer that slides over it.
 
+![Backdrop widget opening and closing on an iPhone simulator](https://raw.githubusercontent.com/FisherWL/widget_backdrop/main/screenshots/widget_backdrop.gif)
+
 ## Features
 
 - **Tap or drag to open/close** — the front header (a Material drag-handle pill by default) is the handle, and dragging moves the front layer in exact lockstep with your finger.
@@ -73,4 +75,4 @@ The starting point was the backdrop demo from the Flutter team's [udacity-course
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT for the package code, with the BSD-3-Clause notice for the adapted Flutter demo code — see [LICENSE](LICENSE).

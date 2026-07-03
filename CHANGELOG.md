@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0
+## 1.0.0
 
-Initial release.
+Initial stable release.
 
 - `Backdrop` widget implementing the Material Design backdrop pattern: a back layer plus a front layer that opens and closes by tapping or dragging its `frontHeader` (a Material-style drag handle by default).
 - `BackdropController` for opening, closing, and toggling the front layer programmatically and listening to open/closed changes.

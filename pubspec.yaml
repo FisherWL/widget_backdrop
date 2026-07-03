@@ -1,6 +1,6 @@
 name: widget_backdrop
 description: "A Material Design backdrop widget with a draggable front layer, a controller API, content-sized front layers, and home-indicator safe area support."
-version: 0.1.0
+version: 1.0.0
 repository: https://github.com/FisherWL/widget_backdrop
 issue_tracker: https://github.com/FisherWL/widget_backdrop/issues
 
@@ -9,6 +9,10 @@ topics:
   - material-design
   - widget
   - ui
+
+screenshots:
+  - description: "Backdrop in closed and open states, showing the sliding front layer over the back layer."
+    path: screenshots/widget_backdrop.gif
 
 environment:
   sdk: ^3.6.0
