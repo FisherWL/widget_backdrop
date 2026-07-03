@@ -94,9 +94,9 @@ class _BackdropExampleState extends State<BackdropExample> {
         //   child: const SafeArea(top: false, child: Center(child: Text('Tap or drag me'))),
         // ),
         // If you opt out (false), no space is reserved for the home
-        // indicator — then also drop the SafeArea in the header above and
-        // let the closed header sit behind the indicator.
-        // useSafeArea: false,
+        // indicator and the closed header sits behind it; the header sees no
+        // bottom inset, so a SafeArea inside it applies no padding.
+        useSafeArea: false,
       ),
     );
   }

@@ -252,6 +252,15 @@ void main() {
     expect(tester.getSize(find.text('Grip')).height, kHeaderHeight);
   });
 
+  testWidgets('ambient bottom inset does not leak into the header when useSafeArea is off', (WidgetTester tester) async {
+    const double inset = 34.0;
+    // No frontHeader, so the default drag handle (the only Container in the
+    // tree) is used; its SafeArea must see a bottom padding of zero and keep
+    // the pill centered in the header instead of pushed toward its top.
+    await tester.pumpWidget(buildBackdrop(bottomPadding: inset, useSafeArea: false, frontHeader: null));
+    expect(tester.getCenter(find.byType(Container)).dy, kViewHeight - kHeaderHeight / 2.0);
+  });
+
   testWidgets('useSafeArea hands the insets to the front layer content via MediaQuery', (WidgetTester tester) async {
     const double bottomInset = 34.0;
     const double topInset = 59.0;

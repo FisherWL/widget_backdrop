@@ -147,7 +147,8 @@ class Backdrop extends StatefulWidget {
   /// inset is exposed to this widget through [MediaQuery]. Paint backgrounds
   /// across the whole header so they run edge-to-edge, and wrap the content
   /// in a [SafeArea] to keep it above the home indicator — the default drag
-  /// handle already does this.
+  /// handle already does this. With [useSafeArea] disabled, this widget sees
+  /// no bottom inset at all, so such a [SafeArea] applies no padding.
   ///
   /// To have no header at all, set [frontHeaderHeight] to 0.
   final Widget? frontHeader;
@@ -470,13 +471,19 @@ class _FrontLayer extends StatelessWidget {
   final Clip clipBehavior;
   final Widget child;
 
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     final Widget effectiveHeader = header ?? const _DragHandle();
+    // The bottom MediaQuery padding inside the header is always owned by the
+    // backdrop: the header travels the full backdrop height, so the ambient
+    // inset is stale for most of its positions and must not leak in.
+    //
     // While the backdrop closes, the header area grows by the bottom inset so
     // that at rest it also covers the home indicator area. The remaining
     // inset is exposed to the header subtree as MediaQuery padding: painted
     // backgrounds run edge-to-edge, and a SafeArea inside the header (the
-    // default drag handle has one) keeps the content above the inset.
+    // default drag handle has one) keeps the content above the inset. When no
+    // inset is managed (useSafeArea is off, or there is none), the header
+    // sees a bottom padding of zero.
     final Widget sizedHeader = bottomInset > 0.0
         ? AnimatedBuilder(
             animation: animation,
@@ -496,7 +503,14 @@ class _FrontLayer extends StatelessWidget {
             },
             child: effectiveHeader,
           )
-        : SizedBox(height: headerHeight, child: effectiveHeader);
+        : SizedBox(
+            height: headerHeight,
+            child: MediaQuery.removePadding(
+              context: context,
+              removeBottom: true,
+              child: effectiveHeader,
+            ),
+          );
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -517,7 +531,7 @@ class _FrontLayer extends StatelessWidget {
         mainAxisSize: fit == FrontLayerFit.content ? MainAxisSize.min : MainAxisSize.max,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          if (headerHeight > 0.0) _buildHeader(),
+          if (headerHeight > 0.0) _buildHeader(context),
           if (fit == FrontLayerFit.content) Flexible(child: child) else Expanded(child: child),
         ],
       ),
