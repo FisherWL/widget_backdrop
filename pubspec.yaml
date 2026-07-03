@@ -1,11 +1,18 @@
 name: widget_backdrop
-description: "A new Flutter package project."
-version: 0.0.1
-homepage:
+description: "A Material Design backdrop widget with a draggable front layer, a controller API, content-sized front layers, and home-indicator safe area support."
+version: 0.1.0
+repository: https://github.com/FisherWL/widget_backdrop
+issue_tracker: https://github.com/FisherWL/widget_backdrop/issues
+
+topics:
+  - backdrop
+  - material-design
+  - widget
+  - ui
 
 environment:
-  sdk: ^3.12.2
-  flutter: ">=1.17.0"
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
 
 dependencies:
   flutter:

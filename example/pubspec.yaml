@@ -1,5 +1,5 @@
-name: example
-description: "A new Flutter project."
+name: widget_backdrop_example
+description: "Minimal example for the widget_backdrop package."
 
 publish_to: "none"
 
@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  widget_backdrop:
+    path: ../
 
 dev_dependencies:
   flutter_test:
